@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router';
-import logo from '../../src/assets/5423870-200.png'
+import logo from '../../src/assets/icons8-course-assign-48.png'
 
 const Navbar = () => {
      const links = <>
