@@ -37,10 +37,10 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <Link to="">
+    <Link to="/course/registration">
                 <button className="btn mr-3 bg-[#0EA106] text-white">Register</button>
               </Link>
-              <Link to="">
+              <Link to="/course/login">
                 <button className="btn bg-[#59C6D2] text-white">Login</button>
               </Link>
   </div>
