@@ -1,25 +1,57 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { FaEye, FaEyeSlash, FaGithub } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { AuthContext } from '../AuthProvider/AuthProvider';
+import { toast } from 'react-toastify';
 
 const Login = () => {
+     const { loginUser, googleLogin, githubLogin } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
-
-  const handleLogin = e => {
+   const [error, setError] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/";
+  const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log('Login with:', email, password);
+    setError("");
+
+    loginUser(email, password)
+      .then(() => {
+        navigate(from, { replace: true });
+        toast("Login Successfully")
+      })
+      .catch((err) => {
+        setError(err.message);
+        toast("Login Failed")
+      });
   };
 
-  const handleGoogleLogin = () => {
-    console.log('Google login clicked');
-  };
+ const handleGoogleLogin = () => {
+  googleLogin()
+    .then(() => {
+      navigate(from, { replace: true });
+      toast("Google Login Successfully")
+    })
+    .catch((err) => {
+      setError(err.message);
+      toast("Google Login Failed")
+    });
+};
 
   const handleGithubLogin = () => {
-    console.log('GitHub login clicked');
-  };
+  githubLogin()
+    .then(() => {
+      navigate(from, { replace: true });
+      toast("Github Login Successfully")
+    })
+    .catch((err) => {
+      setError(err.message);
+      toast("Github Login Failed")
+    });
+};
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 rounded shadow bg-white">
