@@ -43,7 +43,7 @@ const Navbar = () => {
         <NavLink to="/addCourses" className="text-[#13131380] text-[16px] font-semibold" onClick={() => setMenuOpen(false)}>Add Course</NavLink>
       </li>
       <li>
-        <NavLink to="/manage-courses" className="text-[#13131380] text-[16px] font-semibold" onClick={() => setMenuOpen(false)}>Manage Courses</NavLink>
+        <NavLink to="/manageCourses" className="text-[#13131380] text-[16px] font-semibold" onClick={() => setMenuOpen(false)}>Manage Courses</NavLink>
       </li>
     </>
   );
