@@ -8,6 +8,7 @@ import AuthLayout from "../Pages/AuthLayout";
 import Login from "../Pages/Login";
 import Register from "../Pages/Registration";
 import Registration from "../Pages/Registration";
+import Error from "../Pages/Error";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
             element:<Registration></Registration>
         }
       ]
+  },
+  {
+    path:'/*',
+    element:<Error></Error>
   }
 ]);
 
