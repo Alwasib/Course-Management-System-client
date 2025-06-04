@@ -12,6 +12,7 @@ import Error from "../Pages/Error";
 import AddCourses from "../Pages/AddCourses";
 import PrivateRoutes from "../PrivateRoutes/PrivateRoutes";
 import Courses from "../Pages/Courses";
+import CourseDetails from "../Pages/courseDetails";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -45,6 +46,11 @@ const router = createBrowserRouter([
   {
       path:'/addCourses',
       element:<PrivateRoutes><AddCourses></AddCourses></PrivateRoutes>
+  },
+  {
+    path:'/course/:id',
+    element:<CourseDetails></CourseDetails>,
+     loader: ({ params }) =>fetch(`http://localhost:3000/courses/${params.id}`)
   },
   {
     path:'/*',

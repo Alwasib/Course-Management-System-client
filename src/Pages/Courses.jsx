@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 
@@ -28,9 +28,11 @@ const Courses = () => {
                                    
                                 </div>
                                 <div className="px-4 pb-4">
-                                    <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
-                                        View Details
-                                    </button>
+                                   <Link to={`/course/${course._id}`}>
+  <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+    View Details
+  </button>
+</Link>
                                 </div>
                             </div>
                         ))
