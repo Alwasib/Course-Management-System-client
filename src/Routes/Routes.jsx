@@ -9,6 +9,8 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Registration";
 import Registration from "../Pages/Registration";
 import Error from "../Pages/Error";
+import AddCourses from "../Pages/AddCourses";
+import PrivateRoutes from "../PrivateRoutes/PrivateRoutes";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -33,6 +35,10 @@ const router = createBrowserRouter([
             element:<Registration></Registration>
         }
       ]
+  },
+  {
+      path:'/addCourses',
+      element:<PrivateRoutes><AddCourses></AddCourses></PrivateRoutes>
   },
   {
     path:'/*',
