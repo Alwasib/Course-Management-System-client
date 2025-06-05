@@ -7,8 +7,9 @@ import Swal from 'sweetalert2';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
-
+import useTitle from '../hooks/useTitle'
 const ManageCourses = () => {
+    useTitle("Manage Courses");
   const { user } = useContext(AuthContext);
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);

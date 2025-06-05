@@ -5,8 +5,9 @@ import { toast } from "react-toastify";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { AuthContext } from "../AuthProvider/AuthProvider";
-
+import useTitle from '../hooks/useTitle'
 const EditCourses = () => {
+    useTitle("Edit Courses");
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);

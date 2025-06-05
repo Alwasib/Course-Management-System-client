@@ -4,8 +4,9 @@ import { toast } from 'react-toastify';
 import { div } from 'framer-motion/client';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
-
+import useTitle from '../hooks/useTitle'
 const AddCourses = () => {
+  useTitle("Add Courses");
   const { user } = useContext(AuthContext);
   const [course, setCourse] = useState({
     title: '',

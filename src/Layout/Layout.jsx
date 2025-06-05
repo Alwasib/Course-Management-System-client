@@ -2,8 +2,9 @@ import React from 'react';
 import { Outlet } from 'react-router';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
-
+import useTitle from '../hooks/useTitle'
 const Layout = () => {
+    useTitle("Home page")
     return (
         <div>
             <header>

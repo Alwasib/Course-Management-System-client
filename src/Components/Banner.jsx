@@ -6,11 +6,16 @@ import { IoIosArrowDroprightCircle } from 'react-icons/io';
 import { FaArrowRight, FaLock, FaMagic, FaRegCalendarAlt, FaSearch, FaStar, FaTags } from 'react-icons/fa';
 import { CiMemoPad } from 'react-icons/ci';
 import { PiChalkboardTeacherBold } from 'react-icons/pi';
+import LatestCourse from './LatestCourse';
+import PopularCourses from './PopularCourses';
 const Banner = () => {
     return (
         <div className='w-11/12 mx-auto my-8'>
             <section>
                 <Sliders></Sliders>
+            </section>
+            <section>
+                <LatestCourse></LatestCourse>
             </section>
             <section>
                 <div className=' mt-4 bg-[#E8EEF3] rounded-lg py-12 px-4 lg:px-12 lg:flex items-center gap-8 lg:gap-20'>
@@ -30,6 +35,9 @@ const Banner = () => {
 </div>
             </div>
         </div>
+            </section>
+            <section>
+                <PopularCourses></PopularCourses>
             </section>
             <section className="flex flex-col-reverse my-12 lg:flex-row items-center gap-10 px-6 md:px-16 py-12 bg-[#64748B20] rounded-lg">
                 <div className="lg:w-1/2 text-center lg:text-left">

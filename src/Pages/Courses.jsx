@@ -3,8 +3,9 @@ import { Link, useLoaderData } from 'react-router';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import axios from 'axios';
-
+import useTitle from '../hooks/useTitle'
 const Courses = () => {
+    useTitle("All Courses");
     const data = useLoaderData();
     const [reviewCounts, setReviewCounts] = useState({});
 

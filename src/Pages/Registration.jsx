@@ -4,8 +4,9 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 import { toast } from 'react-toastify';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub, FaEye, FaEyeSlash } from 'react-icons/fa';
-
+import useTitle from '../hooks/useTitle'
 const Registration = () => {
+    useTitle("Registration Page")
   const { registerUser, googleLogin, githubLogin, updateUserProfile } = useContext(AuthContext);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');

@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router';
 import error from '../../src/assets/error.jpg'
+import useTitle from '../hooks/useTitle'
 const Error = () => {
+    useTitle("Error page")
     return (
          <div className="w-11/12 mx-auto">
         <div className="flex justify-center">

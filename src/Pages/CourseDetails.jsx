@@ -4,8 +4,9 @@ import { AuthContext } from "../AuthProvider/AuthProvider";
 import axios from "axios";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
-
+import useTitle from '../hooks/useTitle'
 const CourseDetails = () => {
+    useTitle("Course Details");
   const course = useLoaderData();
   const { user } = useContext(AuthContext);
   const [enrolled, setEnrolled] = useState(false);
