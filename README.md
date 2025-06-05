@@ -1,12 +1,45 @@
-# React + Vite
+ore Features (must be implemented):
+1. Authentication
+ Login and Register pages using Firebase Auth
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ Update profile with name and photo after registration
 
-Currently, two official plugins are available:
+ Password validation (8+ chars, upper/lower/special/number, no email)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+ Redirect back to intended page after login
 
-## Expanding the ESLint configuration
+ Social login (Google, GitHub)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Course Management
+ Add Course (Private route) with: title, description, image, duration
+
+ Show latest 6 courses on homepage (sorted by time)
+
+ Popular Courses section (sorted by enrollment count)
+
+ Course Details page with:
+
+ Enroll/Unenroll feature (1 user = 1 seat)
+
+ Seat counter (e.g., “7 seats left” or “No seats left”)
+
+ Enroll button disabled if not logged in
+
+ Manage Courses (only own added courses) with Edit/Delete
+
+ Edit Course (form prefilled with data)
+
+ My Enrolled Courses (with remove enrollment button)
+
+ Additional route (e.g., "About Us", "Instructor", "FAQ")
+
+3. Backend
+ JWT Auth for all protected API endpoints
+
+ MongoDB with course and enrollment collections
+
+ Add timestamps when course is created
+
+ Add enrollment logic that blocks over-enrollment
+
+ Create GET /popular-courses and GET /latest-courses
