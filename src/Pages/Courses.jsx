@@ -1,10 +1,19 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
+import axios from 'axios';
 
 const Courses = () => {
     const data = useLoaderData();
+    const [reviewCounts, setReviewCounts] = useState({});
+
+    useEffect(() => {
+        axios.get("http://localhost:3000/review-counts")
+            .then(res => {
+                setReviewCounts(res.data);
+            });
+    }, []);
 
     return (
         <div>
@@ -25,14 +34,16 @@ const Courses = () => {
                                 />
                                 <div className="p-4 flex-grow">
                                     <h3 className="text-xl font-semibold mb-2">{course.title}</h3>
-                                   
+                                    <p className="text-sm text-gray-600">
+                                        💬 {reviewCounts[course._id] || 0} Review{reviewCounts[course._id] === 1 ? "" : "s"}
+                                    </p>
                                 </div>
                                 <div className="px-4 pb-4">
-                                   <Link to={`/course/${course._id}`}>
-  <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
-    View Details
-  </button>
-</Link>
+                                    <Link to={`/course/${course._id}`}>
+                                        <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                            View Details
+                                        </button>
+                                    </Link>
                                 </div>
                             </div>
                         ))
