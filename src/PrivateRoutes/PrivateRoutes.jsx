@@ -6,7 +6,7 @@ const PrivateRoutes = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
   const location = useLocation();
 
-  if (loading) return <span className="loading loading-spinner text-green-800 loading-xl"></span>;
+  if (loading) return <p className='text-center my-12'><span className="loading loading-spinner   text-green-800 loading-xl"></span></p>;
 
   if (!user) {
     return <Navigate to="/course/login" state={{ from: location }} replace />;

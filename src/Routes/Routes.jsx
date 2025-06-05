@@ -15,6 +15,7 @@ import Courses from "../Pages/Courses";
 import CourseDetails from "../Pages/courseDetails";
 import ManageCourses from "../Pages/ManageCourses";
 import EditCourses from "../Pages/EditCourses";
+import EnrolledCourses from "../Pages/EnrolledCourse";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -62,6 +63,10 @@ const router = createBrowserRouter([
   {
     path:'/edit-course/:id',
     element:<PrivateRoutes><EditCourses></EditCourses></PrivateRoutes>
+  },
+  {
+    path:'/enroll',
+    element:<PrivateRoutes><EnrolledCourses></EnrolledCourses></PrivateRoutes>
   },
   {
     path:'/*',
