@@ -10,7 +10,7 @@ const Courses = () => {
     const [reviewCounts, setReviewCounts] = useState({});
 
     useEffect(() => {
-        axios.get("http://localhost:3000/review-counts")
+        axios.get("https://assignment-eleven-server-psi.vercel.app/review-counts")
             .then(res => {
                 setReviewCounts(res.data);
             });

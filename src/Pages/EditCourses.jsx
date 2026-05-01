@@ -20,7 +20,7 @@ const EditCourses = () => {
 
   // Fetch course by ID and set to state
   useEffect(() => {
-    fetch(`http://localhost:3000/courses/${id}`)
+    fetch(`https://assignment-eleven-server-psi.vercel.app/courses/${id}`)
       .then(res => res.json())
       .then(data => {
         setCourse({
@@ -51,7 +51,7 @@ const EditCourses = () => {
       updatedAt: new Date().toISOString()
     };
 
-    fetch(`http://localhost:3000/courses/${id}`, {
+    fetch(`https://assignment-eleven-server-psi.vercel.app/courses/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedCourse)

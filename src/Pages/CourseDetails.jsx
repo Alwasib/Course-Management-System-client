@@ -22,7 +22,7 @@
 //   useEffect(() => {
 //     if (user) {
 //       axios
-//         .get(`http://localhost:3000/enroll/status?email=${user.email}&courseId=${course._id}`)
+//         .get(`https://assignment-eleven-server-psi.vercel.app/enroll/status?email=${user.email}&courseId=${course._id}`)
 //         .then((res) => {
 //           setEnrolled(res.data.enrolled);
 //         })
@@ -30,12 +30,12 @@
 //     }
 
 //     axios
-//       .get(`http://localhost:3000/reviews/${course._id}`)
+//       .get(`https://assignment-eleven-server-psi.vercel.app/reviews/${course._id}`)
 //       .then((res) => setReviews(res.data))
 //       .catch((err) => console.error(err));
 
 //     axios
-//       .get(`http://localhost:3000/enrollments/${course._id}`)
+//       .get(`https://assignment-eleven-server-psi.vercel.app/enrollments/${course._id}`)
 //       .then((res) => {
 //         const count = res.data.count;
 //         setSeatsLeft((course.totalSeats || 0) - count);
@@ -47,7 +47,7 @@
 //     if (!user) return;
 
 //     axios
-//       .post("http://localhost:3000/enroll", {
+//       .post("https://assignment-eleven-server-psi.vercel.app/enroll", {
 //         email: user.email,
 //         courseId: course._id,
 //       })
@@ -80,7 +80,7 @@
 //     };
 
 //     axios
-//       .post("http://localhost:3000/reviews", reviewData)
+//       .post("https://assignment-eleven-server-psi.vercel.app/reviews", reviewData)
 //       .then(() => {
 //         setReviews([...reviews, reviewData]);
 //         setNewReview("");
@@ -212,7 +212,7 @@ const CourseDetails = () => {
     if (user) {
       setLoadingEnrollStatus(true);
       axios
-        .get(`http://localhost:3000/enroll/status?email=${user.email}&courseId=${course._id}`)
+        .get(`https://assignment-eleven-server-psi.vercel.app/enroll/status?email=${user.email}&courseId=${course._id}`)
         .then((res) => {
           setEnrolled(res.data.enrolled);
           setLoadingEnrollStatus(false);
@@ -228,13 +228,13 @@ const CourseDetails = () => {
 
     // Fetch reviews for this course
     axios
-      .get(`http://localhost:3000/reviews/${course._id}`)
+      .get(`https://assignment-eleven-server-psi.vercel.app/reviews/${course._id}`)
       .then((res) => setReviews(res.data))
       .catch((err) => console.error(err));
 
     // Fetch enrollment count and calculate seats left
     axios
-      .get(`http://localhost:3000/enrollments/${course._id}`)
+      .get(`https://assignment-eleven-server-psi.vercel.app/enrollments/${course._id}`)
       .then((res) => {
         const count = res.data.count;
         setSeatsLeft((course.totalSeats || 0) - count);
@@ -252,7 +252,7 @@ const CourseDetails = () => {
     if (enrolled) {
       // User is enrolled, so remove enrollment (unenroll)
       axios
-        .delete("http://localhost:3000/enroll", {
+        .delete("https://assignment-eleven-server-psi.vercel.app/enroll", {
           data: { email: user.email, courseId: course._id },
         })
         .then(() => {
@@ -272,7 +272,7 @@ const CourseDetails = () => {
       }
 
       axios
-        .post("http://localhost:3000/enroll", {
+        .post("https://assignment-eleven-server-psi.vercel.app/enroll", {
           email: user.email,
           courseId: course._id,
         })
@@ -309,7 +309,7 @@ const CourseDetails = () => {
     };
 
     axios
-      .post("http://localhost:3000/reviews", reviewData)
+      .post("https://assignment-eleven-server-psi.vercel.app/reviews", reviewData)
       .then(() => {
         setReviews([...reviews, reviewData]);
         setNewReview("");
@@ -363,7 +363,7 @@ const CourseDetails = () => {
         <h2 className="text-2xl font-semibold mb-4">Reviews</h2>
         {reviews.length === 0 && <p>No reviews yet.</p>}
         <ul className="mb-6">
-          {reviews.map((review, idx) => (
+          {reviews?.map((review, idx) => (
             <li key={idx} className="mb-3 border-b pb-2">
               <p><strong>{review.name}</strong> ({review.rating}/5)</p>
               <p>{review.comment}</p>

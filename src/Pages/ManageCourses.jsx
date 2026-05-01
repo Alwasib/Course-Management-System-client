@@ -19,7 +19,7 @@ const ManageCourses = () => {
     const fetchCourses = async () => {
       try {
         const token = localStorage.getItem("token");
-       const res = await axios.get(`http://localhost:3000/my-courses?email=${user.email}`, {
+       const res = await axios.get(`https://assignment-eleven-server-psi.vercel.app/my-courses?email=${user.email}`, {
   headers: {
     Authorization: `Bearer ${token}`,
   },
@@ -49,7 +49,7 @@ const ManageCourses = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await axios.delete(`http://localhost:3000/courses/${id}`);
+          await axios.delete(`https://assignment-eleven-server-psi.vercel.app/courses/${id}`);
           setCourses(prev => prev.filter(course => course._id !== id));
           Swal.fire('Deleted!', 'Your course has been deleted.', 'success');
         } catch (err) {
@@ -76,7 +76,7 @@ const ManageCourses = () => {
             </tr>
           </thead>
           <tbody>
-            {courses.map(course => (
+            {courses?.map(course => (
               <tr key={course._id} className="text-center">
                 <td className="py-2 px-4 border">{course.title}</td>
                 <td className="py-2 px-4 border">{course.description?.slice(0, 50)}...</td>

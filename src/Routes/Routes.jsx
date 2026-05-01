@@ -44,7 +44,7 @@ const router = createBrowserRouter([
   {
      path:'/courses',
      element:<Courses></Courses>,
-     loader: ()=>fetch('http://localhost:3000/courses')
+     loader: ()=>fetch('https://assignment-eleven-server-psi.vercel.app/courses')
   },
   {
       path:'/addCourses',
@@ -53,12 +53,12 @@ const router = createBrowserRouter([
   {
     path:'/course/:id',
     element:<CourseDetails></CourseDetails>,
-     loader: ({ params }) =>fetch(`http://localhost:3000/courses/${params.id}`)
+     loader: ({ params }) =>fetch(`https://assignment-eleven-server-psi.vercel.app/courses/${params.id}`)
   },
   {
     path:'/manageCourses',
     element:<PrivateRoutes><ManageCourses></ManageCourses></PrivateRoutes>,
-    //  loader: ({ params }) => fetch(`http://localhost:3000/courses/${params.id}`)
+    //  loader: ({ params }) => fetch(`https://assignment-eleven-server-psi.vercel.app/courses/${params.id}`)
   },
   {
     path:'/edit-course/:id',

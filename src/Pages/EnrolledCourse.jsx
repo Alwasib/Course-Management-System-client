@@ -14,7 +14,7 @@ const EnrolledCourses = () => {
   useEffect(() => {
     if (user) {
       axios
-        .get("http://localhost:3000/enrollments?email=" + user.email)
+        .get("https://assignment-eleven-server-psi.vercel.app/enrollments?email=" + user.email)
         .then((res) => setEnrolledCourses(res.data))
         .catch(() => toast.error("Failed to fetch enrolled courses"));
     }
@@ -22,7 +22,7 @@ const EnrolledCourses = () => {
 
   const handleRemove = (id) => {
     axios
-      .delete(`http://localhost:3000/enrollments/${id}`)
+      .delete(`https://assignment-eleven-server-psi.vercel.app/enrollments/${id}`)
       .then((res) => {
         if (res.data.deletedCount > 0) {
           setEnrolledCourses((prev) => prev.filter((item) => item._id !== id));

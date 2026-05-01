@@ -31,7 +31,7 @@ const AddCourses = () => {
       createdAt: new Date().toISOString()
     };
 
-    fetch('http://localhost:3000/courses', {
+    fetch('https://assignment-eleven-server-psi.vercel.app/courses', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newCourse)

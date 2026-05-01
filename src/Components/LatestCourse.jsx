@@ -5,7 +5,7 @@ const LatestCourse = () => {
   const [latestCourses, setLatestCourses] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/latest-courses")
+    fetch("https://assignment-eleven-server-psi.vercel.app/latest-courses")
       .then(res => res.json())
       .then(data => setLatestCourses(data));
   }, []);
@@ -14,7 +14,7 @@ const LatestCourse = () => {
     <div className="px-4 py-10 max-w-6xl mx-auto">
       <h2 className="text-3xl font-bold mb-6 text-center">Latest Courses</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {latestCourses.map(course => (
+        {latestCourses?.map(course => (
           <div key={course._id} className="border rounded-lg p-4 shadow-md">
             <img src={course.
 imageUrl} alt={course.title} className="w-full h-48 object-cover rounded" />
